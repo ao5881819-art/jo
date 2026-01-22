@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع - مصنع Eg&Tex للملابس الجاهزة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #03045e 0%, #0077b6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .back-btn {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-50%) translateX(-3px);
+        }
+
+        .payment-container {
+            padding: 40px;
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+
+        .order-summary h3 {
+            color: #03045e;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-align: center;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: #0077b6;
+            font-size: 1.1em;
+        }
+
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+
+        .payment-methods h3 {
+            color: #03045e;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-align: center;
+        }
+
+        .wallet-info {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 119, 182, 0.3);
+        }
+
+        .wallet-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .wallet-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .wallet-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .copy-btn:hover {
+            background: white;
+            color: #0077b6;
+            transform: translateY(-2px);
+        }
+
+        .payment-steps {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .payment-steps h4 {
+            color: #03045e;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .step-list {
+            list-style: none;
+        }
+
+        .step-list li {
+            margin-bottom: 12px;
+            padding-right: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .step-list li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: #0077b6;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .upload-section {
+            margin-bottom: 30px;
+        }
+
+        .upload-section h4 {
+            color: #03045e;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .upload-area {
+            border: 2px dashed #0077b6;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #00b4d8;
+            background: #e3f2fd;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 119, 182, 0.3);
+        }
+
+        .uploaded-file {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #c3e6cb;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 119, 182, 0.3);
+        }
+
+        .confirm-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            border: 1px solid #c3e6cb;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid #f5c6cb;
+        }
+
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #ffeaa7;
+            font-size: 0.95em;
+        }
+
+        .note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .wallet-number {
+                font-size: 1.5em;
+            }
+            
+            .copy-btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="egtex-orders.html" class="back-btn">← العودة للحجز</a>
+            <h1>الدفع الإلكتروني</h1>
+            <p>مصنع Eg&Tex للملابس الجاهزة</p>
+        </div>
+
+        <div class="payment-container">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3>📋 ملخص الطلب</h3>
+                <div id="orderSummaryContent"></div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <h3>💳 طرق الدفع</h3>
+                
+                <div class="wallet-info">
+                    <div class="wallet-icon">📱</div>
+                    <div class="wallet-label">رقم المحفظة الإلكترونية</div>
+                    <div class="wallet-number">01107201149</div>
+                    <div style="margin-bottom: 20px;">(متاح لجميع المحافظ الإلكترونية)</div>
+                    <button class="copy-btn" onclick="copyNumber()">📋 نسخ الرقم</button>
+                    <button class="copy-btn" onclick="shareNumber()">📤 مشاركة الرقم</button>
+                </div>
+
+                <div class="payment-steps">
+                    <h4>📝 خطوات الدفع:</h4>
+                    <ul class="step-list">
+                        <li>افتح تطبيق المحفظة الإلكترونية (فودافون كاش، أورانج موني، إلخ)</li>
+                        <li>اختر "تحويل أموال" أو "إرسال أموال"</li>
+                        <li>أدخل رقم المحفظة: 01107201149</li>
+                        <li>أدخل مبلغ الطلب</li>
+                        <li>أكمل عملية التحويل</li>
+                        <li>احتفظ بصورة تأكيد التحويل</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="upload-section">
+                <h4>📱 بيانات التحويل</h4>
+                <div class="form-group">
+                    <label for="senderNumber">الرقم المحول منه <span class="required">*</span></label>
+                    <input type="tel" id="senderNumber" name="senderNumber" required placeholder="أدخل رقم المحفظة التي تم التحويل منها">
+                    <div class="error-message" id="senderNumberError">يرجى إدخال رقم المحفظة المحول منها</div>
+                </div>
+            </div>
+
+            <!-- Upload Receipt -->
+            <div class="upload-section">
+                <h4>📸 رفع صورة التأكيد</h4>
+                <div class="upload-area" onclick="document.getElementById('receiptFile').click()">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">اضغط هنا لرفع صورة تأكيد التحويل</div>
+                    <button class="upload-btn">اختر صورة</button>
+                </div>
+                <input type="file" id="receiptFile" class="file-input" accept="image/*" onchange="handleFileSelect(event)">
+                
+                <div class="uploaded-file" id="uploadedFile">
+                    <strong>✅ تم رفع الصورة بنجاح:</strong>
+                    <span id="fileName"></span>
+                </div>
+                
+                <div class="error-message" id="uploadError">
+                    يرجى اختيار صورة صالحة (JPG, PNG, GIF)
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>⚠️ ملاحظة هامة:</strong>
+                سيتم تأكيد طلبك فوراً بعد مراجعة صورة التحويل. عادةً تستغرق عملية المراجعة من 5-15 دقيقة خلال أوقات العمل الرسمية.
+            </div>
+
+            <button class="confirm-btn" id="confirmBtn" onclick="confirmPayment()" disabled>
+                تأكيد الدفع وإتمام الطلب
+            </button>
+
+            <div class="success-message" id="successMessage">
+                🎉 تم تأكيد الدفع بنجاح!<br>
+                <strong>رقم طلبك: <span id="orderNumberDisplay" style="color: #0077b6; font-size: 1.3em;"></span></strong><br>
+                احتفظ بهذا الرقم لتتبع حالة طلبك.<br>
+                جاري معالجة طلبك وسيتم إرسال التفاصيل عبر الهاتف.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get order data from URL parameters
+        function getOrderData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return {
+                orderNumber: urlParams.get('orderNumber') || 'غير محدد',
+                modelCode: urlParams.get('modelCode') || 'غير محدد',
+                color: urlParams.get('color') || 'غير محدد',
+                size: urlParams.get('size') || 'غير محدد',
+                quantity: urlParams.get('quantity') || '1',
+                unitPrice: urlParams.get('unitPrice') || '150',
+                totalAmount: urlParams.get('totalAmount') || '150',
+                confirmationAmount: urlParams.get('confirmationAmount') || '0',
+                fullName: urlParams.get('fullName') || 'غير محدد',
+                phone: urlParams.get('phone') || 'غير محدد',
+                address: urlParams.get('address') || 'غير محدد',
+                notes: urlParams.get('notes') || 'لا توجد ملاحظات'
+            };
+        }
+
+        // Display order summary
+        function displayOrderSummary() {
+            const orderData = getOrderData();
+            const summaryHTML = `
+                <div class="summary-item" style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 2px solid #0077b6;">
+                    <span style="font-weight: bold; color: #0077b6;">رقم الطلب:</span>
+                    <span style="font-weight: bold; color: #0077b6; font-size: 1.2em;">${orderData.orderNumber}</span>
+                </div>
+                <div class="summary-item">
+                    <span>كود الموديل:</span>
+                    <span>${orderData.modelCode}</span>
+                </div>
+                <div class="summary-item">
+                    <span>اللون:</span>
+                    <span>${orderData.color}</span>
+                </div>
+                <div class="summary-item">
+                    <span>المقاس:</span>
+                    <span>${orderData.size}</span>
+                </div>
+                <div class="summary-item">
+                    <span>الكمية:</span>
+                    <span>${orderData.quantity}</span>
+                </div>
+                <div class="summary-item">
+                    <span>سعر الوحدة:</span>
+                    <span>${parseInt(orderData.unitPrice).toLocaleString()} جنيه</span>
+                </div>
+                <div class="summary-item">
+                    <span>إجمالي الطلب:</span>
+                    <span style="color: #0077b6; font-weight: bold;">${parseInt(orderData.totalAmount).toLocaleString()} جنيه</span>
+                </div>
+                <div class="summary-item">
+                    <span>مبلغ التأكيد (20%):</span>
+                    <span style="color: #ff9f1c; font-weight: bold;">${parseInt(orderData.confirmationAmount).toLocaleString()} جنيه</span>
+                </div>
+                <div class="summary-item">
+                    <span>الاسم:</span>
+                    <span>${orderData.fullName}</span>
+                </div>
+                <div class="summary-item">
+                    <span>رقم الهاتف:</span>
+                    <span>${orderData.phone}</span>
+                </div>
+                <div class="summary-item">
+                    <span>العنوان:</span>
+                    <span>${orderData.address}</span>
+                </div>
+                ${orderData.notes !== 'لا توجد ملاحظات' ? `
+                <div class="summary-item">
+                    <span>ملاحظات:</span>
+                    <span>${orderData.notes}</span>
+                </div>
+                ` : ''}
+                <div class="summary-item" style="border-top: 2px solid #dee2e6; padding-top: 15px; margin-top: 10px;">
+                    <span>الإجمالي الكامل:</span>
+                    <span style="color: #0077b6; font-weight: bold; font-size: 1.2em;">${parseInt(orderData.totalAmount).toLocaleString()} جنيه</span>
+                </div>
+            `;
+            
+            document.getElementById('orderSummaryContent').innerHTML = summaryHTML;
+        }
+
+        // Copy wallet number
+        function copyNumber() {
+            const number = '01107201149';
+            navigator.clipboard.writeText(number).then(() => {
+                alert('✅ تم نسخ الرقم: ' + number);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = number;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('✅ تم نسخ الرقم: ' + number);
+            });
+        }
+
+        // Share wallet number
+        function shareNumber() {
+            const number = '01107201149';
+            if (navigator.share) {
+                navigator.share({
+                    title: 'رقم المحفظة الإلكترونية - Eg&Tex',
+                    text: 'رقم المحفظة للدفع: ' + number,
+                }).then(() => {
+                    console.log('Number shared successfully');
+                }).catch(() => {
+                    copyNumber();
+                });
+            } else {
+                copyNumber();
+            }
+        }
+
+        // Validate sender number
+        function validateSenderNumber() {
+            const senderNumber = document.getElementById('senderNumber').value.trim();
+            const senderNumberError = document.getElementById('senderNumberError');
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            
+            if (!senderNumber) {
+                senderNumberError.textContent = 'يرجى إدخال رقم المحفظة المحول منها';
+                senderNumberError.style.display = 'block';
+                return false;
+            } else if (!phoneRegex.test(senderNumber) || senderNumber.length < 10) {
+                senderNumberError.textContent = 'يرجى إدخال رقم هاتف صحيح (10 أرقام على الأقل)';
+                senderNumberError.style.display = 'block';
+                return false;
+            } else {
+                senderNumberError.style.display = 'none';
+                return true;
+            }
+        }
+
+        // Handle file selection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            const uploadedFileDiv = document.getElementById('uploadedFile');
+            const fileNameSpan = document.getElementById('fileName');
+            const uploadError = document.getElementById('uploadError');
+            const confirmBtn = document.getElementById('confirmBtn');
+
+            if (file) {
+                // Check if file is an image
+                if (!file.type.startsWith('image/')) {
+                    uploadError.style.display = 'block';
+                    uploadedFileDiv.style.display = 'none';
+                    confirmBtn.disabled = true;
+                    return;
+                }
+
+                // Check file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    uploadError.textContent = 'حجم الصورة كبير جداً. الحد الأقصى هو 5 ميجابايت.';
+                    uploadError.style.display = 'block';
+                    uploadedFileDiv.style.display = 'none';
+                    confirmBtn.disabled = true;
+                    return;
+                }
+
+                // File is valid
+                uploadError.style.display = 'none';
+                uploadedFileDiv.style.display = 'block';
+                fileNameSpan.textContent = file.name;
+                
+                // Check if sender number is also valid
+                if (validateSenderNumber()) {
+                    confirmBtn.disabled = false;
+                }
+
+                // Store file for later use
+                window.selectedFile = file;
+            } else {
+                uploadedFileDiv.style.display = 'none';
+                confirmBtn.disabled = true;
+                delete window.selectedFile;
+            }
+        }
+
+        // Confirm payment
+        function confirmPayment() {
+            const confirmBtn = document.getElementById('confirmBtn');
+            const successMessage = document.getElementById('successMessage');
+            const orderData = getOrderData();
+            const senderNumber = document.getElementById('senderNumber').value.trim();
+
+            if (!window.selectedFile) {
+                alert('يرجى رفع صورة تأكيد التحويل أولاً');
+                return;
+            }
+
+            if (!validateSenderNumber()) {
+                alert('يرجى إدخال الرقم المحول منه بشكل صحيح');
+                return;
+            }
+
+            // Disable button and show loading
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = 'جاري المعالجة...';
+
+            // Simulate payment processing
+            setTimeout(() => {
+                // Create payment data
+                const paymentData = {
+                    ...orderData,
+                    paymentMethod: 'electronic_wallet',
+                    walletNumber: '01107201149',
+                    senderNumber: senderNumber,
+                    receiptImage: window.selectedFile.name,
+                    paymentStatus: 'pending',
+                    timestamp: new Date().toISOString()
+                };
+
+                // Log payment data (in real app, send to server)
+                console.log('Payment Data:', paymentData);
+
+                // Show success message with order number
+                const orderData = getOrderData();
+                document.getElementById('orderNumberDisplay').textContent = orderData.orderNumber;
+                successMessage.style.display = 'block';
+                confirmBtn.style.display = 'none';
+
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+
+                // Redirect to home after 5 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 5000);
+
+            }, 2000);
+        }
+
+        // Add event listener for sender number input
+        document.addEventListener('DOMContentLoaded', function() {
+            displayOrderSummary();
+            
+            const senderNumberInput = document.getElementById('senderNumber');
+            senderNumberInput.addEventListener('input', function() {
+                validateSenderNumber();
+                // Enable confirm button only if both file and sender number are valid
+                const confirmBtn = document.getElementById('confirmBtn');
+                if (window.selectedFile && validateSenderNumber()) {
+                    confirmBtn.disabled = false;
+                } else {
+                    confirmBtn.disabled = true;
+                }
+            });
+        });
+
+        // Prevent drag and drop default behavior
+        document.addEventListener('dragover', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('drop', function(e) {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                document.getElementById('receiptFile').files = files;
+                handleFileSelect({ target: { files: files } });
+            }
+        });
+    </script>
+</body>
+</html>
